@@ -1,0 +1,27 @@
+# Agente DevOps — Dependencias Python
+# Instalar con: pip install -r requirements.txt
+
+# SSH remoto
+paramiko>=3.4.0
+
+# Base de datos
+sqlmodel>=0.0.19
+sqlalchemy>=2.0.0
+
+# Telegram Bot
+python-telegram-bot>=21.0
+
+# Variables de entorno
+python-dotenv>=1.0.0
+
+# HTTP (VirusTotal API, etc.)
+requests>=2.31.0
+
+# Monitoreo de filesystem (solo Linux — en la VPS remota)
+watchdog>=4.0.0
+
+# Análisis de procesos (solo Linux — en la VPS remota)
+psutil>=5.9.0
+
+# Cifrado de credenciales en BD
+cryptography>=42.0.0

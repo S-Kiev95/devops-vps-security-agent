@@ -1,0 +1,11 @@
+{
+  "name": "devops-vps-security-agent",
+  "version": "1.0.0",
+  "description": "Agente DevOps semi-autónomo para gestión, hardening y monitoreo de servidores VPS con estándares de seguridad profesionales. Incluye hardening interactivo SSH, WireGuard VPN, watchdog de seguridad, backups cifrados, inventario SQLite y alertas por Telegram.",
+  "author": "Ezequiel Viera",
+  "license": "MIT",
+  "keywords": ["devops", "vps", "security", "hardening", "wireguard", "vpn", "monitoring", "telegram", "ssh"],
+  "skills": [
+    "devops-vps-security-agent"
+  ]
+}

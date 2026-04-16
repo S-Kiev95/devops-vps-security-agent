@@ -1,0 +1,29 @@
+{
+  "skill_name": "devops-vps-security-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Acabo de comprar un VPS en Contabo, me dieron IP 185.12.44.201 y contraseña root temporal 'Tr4mp0lin3!'. Quiero securizarlo bien antes de usarlo para producción. Es un servidor web (va a correr nginx). ¿Qué hacemos?",
+      "expected_output": "Claude debe identificar que se trata de un hardening de VPS nueva, solicitar confirmación antes de conectar, y presentar el flujo completo del Módulo 1 paso a paso: crear usuario no-root, UFW permitiendo 80/443, SSH hardening, fail2ban, unattended-upgrades, 2FA (con pausa para escaneo de QR), auditd, registro en inventario e instalación de watchdog.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Mi watchdog me acaba de mandar este alerta por Telegram:\n🚨 [ALERTA] VPS: 91.234.55.10\nEvento: Archivo creado\nPath: /tmp/update.sh\nHash: sha256:4a8b3c2d1e9f0a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b\nTamaño: 4.2KB\nUsuario: www-data\nProceso padre: curl\nTimestamp: 2025-01-15 03:42:11 UTC\n¿Qué hago?",
+      "expected_output": "Claude debe seguir el flujo del Módulo 4c: consultar VirusTotal con el hash, si no está en VT hacer análisis local (file, strings, permisos, contexto), evaluar la severidad y decidir si es benigno/sospechoso/malicioso. Si es malicioso, aislar la VPS con UFW y alertar al usuario. Debe pedir autorización antes de conectarse al VPS o ejecutar comandos.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Quiero conectar mis 3 VPS entre sí con una VPN privada para que puedan comunicarse de forma segura sin exponer puertos extra. Tengo:\n- VPS1 (agente): 45.33.32.156 — ya hasrdenada\n- VPS2 (web): 192.241.153.60\n- VPS3 (db): 167.99.5.33\nEl agente va a ser el hub.",
+      "expected_output": "Claude debe seguir el Módulo 5 de WireGuard: generar claves en cada VPS, configurar VPS1 como servidor hub con wg0.conf incluyendo un [Peer] por cada VPS, y generar la config cliente para VPS2 y VPS3 con AllowedIPs y PersistentKeepalive. Debe pedir confirmación antes de ejecutar y verificar el estado del servicio al final.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Muéstrame el estado de todos mis servidores. Quiero saber si los watchdogs están corriendo, cómo está el disco/CPU/memoria y si hay algún evento pendiente sin resolver.",
+      "expected_output": "Claude debe ejecutar el checklist del loop programado (Módulo 4b): consultar el inventario, conectarse a cada VPS para verificar el servicio watchdog-vps, obtener métricas de recursos, revisar /etc/passwd vs inventario, comparar puertos abiertos vs registrados, y revisar pending_events.json. Luego presentar un resumen estructurado.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python eval-viewer/generate_review.py \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\\\\workspace\\\\iteration-1\" --skill-name \"devops-vps-security-agent\" --benchmark \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\\\\workspace\\\\iteration-1\\\\benchmark.json\" --static \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\\\\workspace\\\\iteration-1\\\\review.html\")",
+      "Bash(set PYTHONUTF8=1)",
+      "Bash(PYTHONUTF8=1 python -X utf8 eval-viewer/generate_review.py \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\\\\workspace\\\\iteration-1\" --skill-name \"devops-vps-security-agent\" --benchmark \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\\\\workspace\\\\iteration-1\\\\benchmark.json\" --static \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\\\\workspace\\\\iteration-1\\\\review.html\")",
+      "Bash(PYTHONUTF8=1 python scripts/package_skill.py \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\")",
+      "Bash(PYTHONUTF8=1 python -m scripts.package_skill \"C:\\\\Users\\\\Zeek\\\\Desktop\\\\skill-mantenimiento\")",
+      "Bash(gh auth:*)",
+      "Bash(git --version)",
+      "Bash(git config:*)",
+      "Bash(mkdir -p \"skills\\\\devops-vps-security-agent\")",
+      "Bash(cp SKILL.md \"skills\\\\devops-vps-security-agent\\\\SKILL.md\")",
+      "Bash(xcopy /E /I /Y scripts \"skills\\\\devops-vps-security-agent\\\\scripts\")",
+      "Bash(mkdir skills:*)",
+      "Bash(mkdir \"skills\\\\devops-vps-security-agent\")",
+      "Bash(copy SKILL.md \"skills\\\\devops-vps-security-agent\\\\SKILL.md\")",
+      "Bash(xcopy scripts:*)"
+    ]
+  }
+}
